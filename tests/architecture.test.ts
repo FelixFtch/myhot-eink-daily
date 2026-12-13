@@ -147,7 +147,8 @@ const matches = (text: string, pattern: RegExp) => [...text.matchAll(pattern)].m
 const NAMED = /["']([A-Z][A-Z0-9_]+)["']/g;
 const SUBSTITUTED = /\$\{([A-Z][A-Z0-9_]+)|\{\$([A-Z][A-Z0-9_]+)\}/g;
 const COMPOSE = "docker-compose.yml";
-const DEPLOYMENT = [COMPOSE, "deploy/Caddyfile"].filter((file) => existsSync(path.join(ROOT, file)));
+const DEPLOYMENT = [COMPOSE, "docker-compose.override.yml", "deploy/Caddyfile"].filter((file) => existsSync(path.join(ROOT, file)));
+const HOST_TOOLS = ["reterminal-gen.py", "recover-local.sh", "llm-switch.sh"].filter((file) => existsSync(path.join(ROOT, file)));
 const tracked = (pattern: string) => execFileSync("git", ["ls-files", "--", pattern], { cwd: ROOT, encoding: "utf8" }).split("\n").filter(Boolean);
 
 test("every environment variable the code reads is listed in a template, and every listed one is read", () => {
@@ -157,8 +158,10 @@ test("every environment variable the code reads is listed in a template, and eve
     ...tracked("*.service").flatMap((unit) => assigned(unit, /^Environment="?([A-Z][A-Z0-9_]+)=/gm)),
   ]);
   const read = envReads(production());
+  const hostTexts = HOST_TOOLS.map((file) => readFileSync(path.join(ROOT, file), "utf8"));
   const readAnywhere = new Set([...read, ...envReads(sources("scripts")),
     ...[...production(), ...sources("scripts")].flatMap(({ text }) => matches(text, NAMED)),
+    ...hostTexts.flatMap((text) => [...matches(text, NAMED), ...matches(text, /\benv_val\s+([A-Z][A-Z0-9_]+)/g)]),
     ...DEPLOYMENT.flatMap((file) => matches(readFileSync(path.join(ROOT, file), "utf8"), SUBSTITUTED))]);
   assert.deepEqual([...read].filter((name) => !listed.has(name) && !preset.has(name)), [], "list it in an environment template, or stop reading it");
   assert.deepEqual([...listed].filter((name) => !readAnywhere.has(name)), [], "no code reads it: remove it from the template");

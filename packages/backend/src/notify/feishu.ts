@@ -124,6 +124,7 @@ export async function sendAlert(title: string, lines: string[]): Promise<"sent" 
     for (const piece of webhookPieces(text)) {
       await webhookTurn();
       const result = await sendWebhook(webhook, { msg_type: "text", content: { text: piece } });
+      webhookNext = Math.max(webhookNext, performance.now() + WEBHOOK_GAP_MS);
       if (result.status !== "sent") throw new Error(`feishu alert webhook ${result.status}: ${result.body}`);
     }
     return "sent";

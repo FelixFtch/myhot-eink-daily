@@ -131,10 +131,10 @@ function requestFor<S extends z.ZodType>(opts: ChatJsonOptions<S>, spec: ModelSp
 /** A call without a backup waits this long for its answer (configurable for local GPU queues). */
 const TIMEOUT_MS = Math.max(30_000, Number(process.env.LLM_TIMEOUT_MS ?? 600_000) || 600_000);
 /**
- * A call with an evaluated backup gives up sooner unless overridden by LLM_FAILOVER_TIMEOUT_MS
- * (on a shared local GPU, set higher so transient queue waits do not prematurely fail).
+ * On a single shared local GPU, failover shares the primary queue timeout so transient VRAM waits
+ * do not trigger premature duplicate requests.
  */
-const FAILOVER_TIMEOUT_MS = Math.max(15_000, Number(process.env.LLM_FAILOVER_TIMEOUT_MS ?? TIMEOUT_MS) || TIMEOUT_MS);
+const FAILOVER_TIMEOUT_MS = TIMEOUT_MS;
 
 /**
  * With a backup (fallbackModel: editorial/models.ts picks one at another provider), a primary whose
