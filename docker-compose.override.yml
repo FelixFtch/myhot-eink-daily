@@ -1,0 +1,33 @@
+# 本地扩展编排：自建 RSSHub（GitHub Trending 订阅源）+ 墨水屏 800×480 1-bit PNG 面板静态服务
+# 与主文件 docker-compose.yml 自动合并生效：docker compose up -d --build
+services:
+  # Linux Docker Engine 需显式将 host.docker.internal 映射到宿主机网关，以便容器访问本机 :11434 Ollama / :8000 vLLM；
+  # macOS / Windows Docker Desktop 下同样向后兼容。
+  api:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  worker:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # 内部 RSSHub：为 GitHub Trending（日榜 / 周榜 / Python 榜）等无官方 RSS 的列表生成订阅流。
+  # 仅绑定本机环回口 127.0.0.1:1200（供宿主机 reterminal-gen.py 读取实时榜单名次），不对外网暴露。
+  rsshub:
+    image: diygod/rsshub:latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${RSSHUB_PORT:-1200}:1200"
+    environment:
+      GITHUB_ACCESS_TOKEN: ${GITHUB_ACCESS_TOKEN:-}
+
+  # 墨水屏面板静态服务：挂载 reterminal-gen.py 产出的 ./reterminal-panels，默认仅绑定 127.0.0.1:8791。
+  # 配合 panels.Caddyfile 支持无后缀路径（/p1、/proj-1）重写到同名 .png，避免反向代理/CDN 边缘静态缓存导致墨水屏拉到旧图。
+  panels:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+    volumes:
+      - ./reterminal-panels:/srv:ro
+      - ./panels.Caddyfile:/etc/caddy/Caddyfile:ro
+    ports:
+      - "127.0.0.1:${PANELS_PORT:-8791}:80"

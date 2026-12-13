@@ -45,7 +45,11 @@ jobs:
           package-manager-cache: false
 
       - name: Install
-        run: npm ci --no-audit --no-fund
+        run: |
+          npm ci --no-audit --no-fund
+          python3 -m pip install --break-system-packages -r requirements-eink.txt || python3 -m pip install -r requirements-eink.txt
+      - name: OPSEC & modularity gate
+        run: python3 scripts/verify_clean_repo.py
       - name: Online migration safety
         # New migrations against the PR base: deployed ones unchanged, no whole-table rewrite or blocking index in a release.
         env:
@@ -108,7 +112,9 @@ jobs:
           # The smoke check reaches the site by its compose service name.
           echo "MCP_ALLOWED_HOSTS=web" >> .env
       - name: Build and start with docker compose
-        run: docker compose up -d --build
+        run: |
+          mkdir -p reterminal-panels
+          docker compose up -d --build
       - name: Smoke check
         run: |
           for i in $(seq 1 90); do curl -fsS -o /dev/null http://127.0.0.1:3000/api/health 2>/dev/null && break; sleep 2; done

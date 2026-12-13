@@ -365,6 +365,54 @@
       ],
       "site_fulltext": false,
       "syndicate_fulltext": false
+    },
+    {
+      "id": "github-trending-daily",
+      "name": "GitHub Trending（日榜·全语言）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://rsshub:1200/github/trending/daily/any",
+        "_aihot": {
+          "initialBackfillLimit": 10
+        }
+      },
+      "tier": "T1",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "github-trending-weekly",
+      "name": "GitHub Trending（周榜·全语言）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://rsshub:1200/github/trending/weekly/any",
+        "_aihot": {
+          "initialBackfillLimit": 15
+        }
+      },
+      "tier": "T1",
+      "participation_mode": "editorial",
+      "interval_minutes": 240,
+      "site_fulltext": false,
+      "syndicate_fulltext": false
+    },
+    {
+      "id": "github-trending-python",
+      "name": "GitHub Trending（日榜·Python）",
+      "kind": "rss",
+      "config": {
+        "feedUrl": "http://rsshub:1200/github/trending/daily/python",
+        "_aihot": {
+          "initialBackfillLimit": 10
+        }
+      },
+      "tier": "T1",
+      "participation_mode": "editorial",
+      "interval_minutes": 120,
+      "site_fulltext": false,
+      "syndicate_fulltext": false
     }
   ]
 }

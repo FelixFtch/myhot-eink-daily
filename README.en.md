@@ -1,4 +1,12 @@
 <p align="center">
+  <b>MyHOT E-Ink Daily — Local GPU (RTX 4090 / Ollama / vLLM) Tech Digest & 1-Bit 800×480 E-Paper Newspaper Suite</b><br>
+  An MIT-licensed derivative built upon <a href="https://github.com/KKKKhazix/AIHOT"><code>KKKKhazix/AIHOT</code></a> by 数字生命卡兹克, adding local GPU queue self-healing, internal RSSHub GitHub Trending normalization, and a 1-bit 800×480 ePaper renderer for Seeed reTerminal E1001 / TRMNL displays.<br>
+  <b><a href="README.md">中文完整文档（含本地 4090 算力总结原理与墨水屏接入指南）</a></b> · <b>English Upstream Engine Guide Below</b>
+</p>
+
+<hr>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.png">
     <img src="docs/assets/banner-light.png" alt="AIHOT: every field can have its own AIHOT. Many sources flow into the selection in the middle, which then branches out to law, HR, finance and other fields" width="100%">

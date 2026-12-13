@@ -28,6 +28,8 @@ export interface Topic {
   entityId: string | null;
   /** Tags that put a report in the topic: a company's subject tag, a direction's or a form's tags. */
   tags: string[];
+  /** Sources whose reports all belong to the topic, whatever their tags (industry/sources.json ids). */
+  sources: string[];
   /** Companies: a title naming the company by any of its names (a PostgreSQL regular expression). */
   pattern: string | null;
   /** Companies: what a whole search query may call it. */
@@ -37,7 +39,7 @@ export interface Topic {
 interface TopicFile {
   groups: TopicGroup[];
   topics: Array<{
-    slug: string; name: string; group: TopicGroupKey; entityId?: string; aliases?: string[]; tags?: string[]; definition: string;
+    slug: string; name: string; group: TopicGroupKey; entityId?: string; aliases?: string[]; tags?: string[]; sources?: string[]; definition: string;
   }>;
 }
 
@@ -62,6 +64,7 @@ export const TOPICS: Topic[] = file.topics.map((t) => ({
   definition: t.definition,
   entityId: t.entityId ?? null,
   tags: t.entityId ? [`entity:${t.entityId}`] : (t.tags ?? []),
+  sources: t.sources ?? [],
   pattern: t.entityId ? titlePattern(t.name, t.entityId) : null,
   aliases: t.entityId ? [t.slug, t.name, ...nameParts(t.name), ...(t.aliases ?? [])] : [],
 }));
@@ -83,28 +86,36 @@ export function topicBrowseLinks() {
   return TOPICS.map(({ slug, name, group }) => ({ slug, name, group }));
 }
 
-/** One membership rule for topic discovery and a single topic's page and count. */
-function topicMatch(tags: ReturnType<typeof sql>, pattern: ReturnType<typeof sql>) {
-  return sql`p.tags && ${tags} AND (${pattern} IS NULL OR p.title ~* ${pattern} OR coalesce(p.original_title, '') ~* ${pattern}
-    OR (SELECT count(*) FROM unnest(p.tags) AS e(tag) WHERE e.tag LIKE 'entity:%') = 1)`;
+/** A topic that names sources is a zone: it lists everything they published, selected or not, while
+ * a tag topic stays a curated selection. Empty when no topic names sources (then it matches nothing). */
+function zoneSources(topics: Topic[]): string[] {
+  return [...new Set(topics.flatMap((t) => t.sources))];
+}
+
+/** One membership rule for topic discovery and a single topic's page and count: a topic that names
+ * sources takes those sources' reports whatever their tags; otherwise the tags must overlap. */
+function topicMatch(tags: ReturnType<typeof sql>, pattern: ReturnType<typeof sql>, sources: ReturnType<typeof sql>) {
+  return sql`((p.tags && ${tags} AND (${pattern} IS NULL OR p.title ~* ${pattern} OR coalesce(p.original_title, '') ~* ${pattern}
+    OR (SELECT count(*) FROM unnest(p.tags) AS e(tag) WHERE e.tag LIKE 'entity:%') = 1))
+    OR p.source_id = ANY(${sources}))`;
 }
 
 /**
  * The topics report `p` belongs to, in topic order: its tags meet the topic's and, for a company, the
- * title names it or it is the report's only subject company.
+ * title names it or it is the report's only subject company — or its source is one the topic names.
  */
 export function topicMembership(topics: Topic[] = TOPICS) {
-  const rows = topics.map((t) => ({ slug: t.slug, tags: t.tags, pattern: t.pattern, position: position(t.slug) }));
+  const rows = topics.map((t) => ({ slug: t.slug, tags: t.tags, pattern: t.pattern, sources: t.sources, position: position(t.slug) }));
   return sql`ARRAY(
-    SELECT t.slug FROM jsonb_to_recordset(${sql.json(rows)}::jsonb) AS t(slug text, tags text[], pattern text, position int)
-    WHERE ${topicMatch(sql`t.tags`, sql`t.pattern`)}
+    SELECT t.slug FROM jsonb_to_recordset(${sql.json(rows)}::jsonb) AS t(slug text, tags text[], pattern text, sources text[], position int)
+    WHERE ${topicMatch(sql`t.tags`, sql`t.pattern`, sql`t.sources`)}
     ORDER BY t.position)`;
 }
 
 /** Report `p` is in topic `t`; the tag overlap comes first, for the tags index. */
 function inTopic(t: Topic) {
   const pattern: ReturnType<typeof sql> = t.pattern === null ? sql`NULL::text` : sql`${t.pattern}::text`;
-  return topicMatch(sql`${t.tags}::text[]`, pattern);
+  return topicMatch(sql`${t.tags}::text[]`, pattern, sql`${t.sources}::text[]`);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -184,7 +195,7 @@ async function readSeats(now: Date, ids?: string[], topics: Topic[] = TOPICS): P
       LEFT JOIN facts f ON f.id = p.fact_id
       LEFT JOIN analyses a ON a.id = p.analysis_id
       LEFT JOIN stories st ON st.id = p.story_id AND st.merged_into IS NULL
-      WHERE ${seatedCondition(now)}
+      WHERE (${seatedCondition(now)} OR p.source_id = ANY(${zoneSources(topics)}::text[]))
         ${ids ? sql`AND p.article_id = ANY(${[...new Set(ids)]}::text[])` : sql``}
     ), dates AS (
       SELECT p.fact_id, min(coalesce(p.published_at, p.timeline_at)) AS fact_published_at
@@ -335,7 +346,8 @@ export async function loadTopicPage(slug: string, page: number, now?: Date): Pro
   for (const part of parts) recheck.push(...part.recheck);
   const [rows, pool, brands, live] = await Promise.all([
     ids.length
-      ? sql<ItemRow[]>`SELECT ${ITEM_COLUMNS} ${ITEM_FROM} WHERE p.article_id = ANY(${ids}::text[]) AND ${seatedCondition(at)} AND ${inTopic(topic)}
+      ? sql<ItemRow[]>`SELECT ${ITEM_COLUMNS} ${ITEM_FROM} WHERE p.article_id = ANY(${ids}::text[])
+          AND (${seatedCondition(at)} OR p.source_id = ANY(${topic.sources}::text[])) AND ${inTopic(topic)}
           ORDER BY p.timeline_at DESC, p.article_id DESC`
       : [],
     poolTotal(topic, now),

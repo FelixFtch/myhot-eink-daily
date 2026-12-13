@@ -1,0 +1,9 @@
+[Unit]
+Description=Regenerate E-Ink Daily Digest Panels every 30 minutes
+
+[Timer]
+OnCalendar=*:0/30
+Persistent=true
+
+[Install]
+WantedBy=timers.target

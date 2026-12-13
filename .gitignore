@@ -1,9 +1,12 @@
 .env
 .env.*
 !.env.example
+*.bak*
 node_modules/
 dist/
 .cache/
+.fontcache/
+reterminal-panels/
 .DS_Store
 .data/
 

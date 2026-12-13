@@ -1,6 +1,14 @@
-# 给 Agent 的说明
+# 给 Agent 的说明（MyHOT E-Ink Daily · Local GPU & E-Paper Edition）
 
-这是一个行业热点网站的框架：采集信源、用模型筛选和写作、归组事件、出日报周报月报，并通过网站、RSS、公开 API、Agent Markdown 和 MCP 对外提供。默认配置是一个 AI 行业的示例站。先读 README，再按任务读 `docs/` 里对应的文档。
+先读 [`README.md`](README.md) 与 [`SPEC.md`](SPEC.md) 了解当前系统的本地 GPU 推理架构、1-bit 墨水屏渲染链路与里程碑状态，再按任务读 `docs/` 里对应的文档。
+
+这是一个基于 [`KKKKhazix/AIHOT`](https://github.com/KKKKhazix/AIHOT)（MIT License）二次开发的本地算力行业热点与电子墨水屏日报系统：采集信源、用本地显卡（如 RTX 4090 运行 Ollama / vLLM）或兼容 API 筛选和写作、归组事件、出日报周报月报，并通过网站（`:3000`）、RSS、公开 API、Agent Markdown、MCP 以及 `800×480` 1-bit 墨水屏静态面板（`:8791`）对外提供。
+
+### 二次开源与脱敏红线（OPSEC Rules）
+- **零私网与个人指纹**：严禁在任何受跟踪代码、脚本、配置模板或提交历史中写入真实 API Key、密码、私人邮箱、内网/Tailscale IP、个人域名或绝对用户主目录路径（`/Users/...`、`/home/...`）；所有机器相关配置一律通过 `.env` 或 `~/.config/myhot/` 注入。
+- **模块化与整洁度**：新增或修改的命令式源码文件（`.py`、`.ts`、`.tsx`、`.sh`）严格保持 `<= 500` 行；直接在原路径演进代码，严禁创建 `*_v2`、`*_old`、`*_backup` 副本文件。
+- **上游接口与品牌约定**：完整保留上游 `:3000` / `:3001` / `:5432` 标准端口与 `/api/v1/*`、`/mcp`、`/rss/*` 接口契约；严格遵守 [`NOTICE`](NOTICE)，不使用 `"AIHOT"` 作为部署站点名或 Logo。
+- **离线验证门禁**：每次改动完成后必须运行 `npm run typecheck`、`npm run build -w @aihot/web`、`npm run test:standalone` 以及 `python3 scripts/verify_clean_repo.py`。
 
 ## 最常见的任务：改成另一个行业
 

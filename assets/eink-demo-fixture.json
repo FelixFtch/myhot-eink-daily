@@ -1,0 +1,99 @@
+{
+  "daily": [
+    {
+      "orig": "vllm-project/vllm",
+      "t": "vLLM 高吞吐本地大模型推理与服务引擎",
+      "s": "支持 PagedAttention、连续批处理与 FP8/AWQ/GPTQ 量化的开源大模型推理引擎，单张 RTX 4090 即可提供高并发 OpenAI 兼容 API。",
+      "sc": 94,
+      "st": "58,420",
+      "fk": "9,130",
+      "u": "https://github.com/vllm-project/vllm",
+      "ts": "2026-12-13T08:00:00+08:00"
+    },
+    {
+      "orig": "ollama/ollama",
+      "t": "Ollama 本地大模型一键部署与多模态运行时",
+      "s": "支持在 Linux、macOS 与 Windows 本地显卡一键拉起 Qwen、Llama、Gemma 等量化模型，默认在 11434 端口暴露 OpenAI 兼容接口。",
+      "sc": 92,
+      "st": "134,800",
+      "fk": "11,200",
+      "u": "https://github.com/ollama/ollama",
+      "ts": "2026-12-13T08:00:00+08:00"
+    },
+    {
+      "orig": "huggingface/lerobot",
+      "t": "LeRobot 具身智能与开源机器人端到端学习套件",
+      "s": "基于 PyTorch 的真实世界机器人数据采集、模仿学习与 VLA 策略部署框架，覆盖低成本机械臂与移动底盘。",
+      "sc": 90,
+      "st": "19,650",
+      "fk": "2,410",
+      "u": "https://github.com/huggingface/lerobot",
+      "ts": "2026-12-13T08:00:00+08:00"
+    },
+    {
+      "orig": "koide3/glim",
+      "t": "GLIM 跨平台三维激光雷达-惯性紧耦合建图框架",
+      "s": "MIT 开源许可的通用 3D LiDAR-IMU SLAM 与全局位姿图优化引擎，兼顾多核 CPU 实时预览与 GPU 加速精细离线回路闭合。",
+      "sc": 88,
+      "st": "3,280",
+      "fk": "390",
+      "u": "https://github.com/koide3/glim",
+      "ts": "2026-12-13T08:00:00+08:00"
+    },
+    {
+      "orig": "ArthurBrussee/brush",
+      "t": "Brush 跨平台原生 WebGPU 三维高斯泼溅训练器",
+      "s": "Apache-2.0 许可的跨平台 3D Gaussian Splatting 重建应用，直接读取 COLMAP 与 Nerfstudio 数据集并实时可视化收敛过程。",
+      "sc": 87,
+      "st": "4,150",
+      "fk": "280",
+      "u": "https://github.com/ArthurBrussee/brush",
+      "ts": "2026-12-13T08:00:00+08:00"
+    }
+  ],
+  "python": [],
+  "weekly": [],
+  "latest": [
+    {
+      "orig": "Open-Source Local AI Digest",
+      "t": "单卡 RTX 4090 24GB 本地量化模型日均稳定归约上千条技术信源",
+      "s": "通过两阶段独立盲评打分、事件聚簇与答案先行摘要提示词，离线算力即可在零云端 Token 账单下输出晨间技术日报。",
+      "sc": 93,
+      "u": "https://github.com/KKKKhazix/AIHOT",
+      "ts": "2026-12-13T08:00:00+08:00"
+    },
+    {
+      "orig": "1-Bit E-Paper Typography",
+      "t": "动态 WOFF2 子集嵌入与 1-bit 阈值化让 800×480 墨水屏呈现纸媒级衬线排版",
+      "s": "摒弃灰度抖动噪点，针对思源宋体与 DM Serif Display 做二值化像素对齐，单张日报面板体积仅 5–9 KB。",
+      "sc": 89,
+      "u": "https://www.seeedstudio.com/",
+      "ts": "2026-12-13T07:30:00+08:00"
+    },
+    {
+      "orig": "Shared GPU Queue Recovery",
+      "t": "共享显卡自愈探针：训练或仿真释放显存后自动重排积压新闻队列",
+      "s": "每 30 分钟检测本地推理端点完整生成吞吐（finish_reason=stop），确保单张工作站显卡兼顾科研负载与 24/7 日报更新。",
+      "sc": 88,
+      "u": "https://github.com/ollama/ollama",
+      "ts": "2026-12-13T07:00:00+08:00"
+    },
+    {
+      "orig": "Trending Hash Normalization",
+      "t": "剥离动态 Star/Fork 计数抖动，消除热门开源仓库每日二十余次重复重评",
+      "s": "在入库内容哈希前归一化 RSSHub 实时计数后缀，仅在项目实质介绍更新时触发大模型重分析，大幅节省算力。",
+      "sc": 86,
+      "u": "https://docs.rsshub.app/",
+      "ts": "2026-12-13T06:30:00+08:00"
+    },
+    {
+      "orig": "Agent-Native Open Feeds",
+      "t": "同一套精选数据库同时输出 Web、RSS、OpenAPI v1、llms.txt 与 MCP 工具流",
+      "s": "既能推送至桌面电子墨水屏静默常显，也可供本地 AI Agent 匿名只读检索最近 7 天技术动态与事件脉络。",
+      "sc": 85,
+      "u": "https://modelcontextprotocol.io/",
+      "ts": "2026-12-13T06:00:00+08:00"
+    }
+  ],
+  "selected": []
+}

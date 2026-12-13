@@ -296,7 +296,12 @@ async function upsertIn(db: Db, m: MaterialInput): Promise<MaterialResult> {
   // What the row will hold after this report: a listing without body keeps the stored (extracted) body.
   const bodyText = m.bodyText ?? existing!.body_text;
   const excerpt = m.excerpt ?? existing!.excerpt;
-  const next = contentHash({ title, bodyText, excerpt });
+  // Listing feeds append live counters to the description ("Language: TypeScript Stars: 12976 Forks: 2545").
+  // Those numbers move on every refresh of the listing while the content stays the same, so an unnormalised
+  // hash re-revises hot items on each fetch (observed 25-28 paid re-analyses a day per trending repo).
+  const statsStripped = (s: string | null | undefined) =>
+    s?.replace(/\s*(Language:\s*\S+\s*)?Stars:\s*[\d,]+\s*Forks:\s*[\d,]+\s*$/, "");
+  const next = contentHash({ title, bodyText, excerpt: statsStripped(excerpt) ?? "" });
   if (!time && existing!.content_hash === next) {
     await updatePresentation(db, existing!.id, { html: m.bodyHtml, media: m.media });
     return unchanged;

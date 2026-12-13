@@ -1,0 +1,10 @@
+[Unit]
+Description=Regenerate 800x480 1-bit E-Ink Daily Digest Panels
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/myhot-eink-daily
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 %h/myhot-eink-daily/reterminal-gen.py

@@ -126,6 +126,17 @@
       "definition": "OpenRouter 平台的新模型上架、价格变化与开发者调用量排行。"
     },
     {
+      "slug": "github",
+      "name": "GitHub 开源榜",
+      "group": "field",
+      "sources": [
+        "github-trending-daily",
+        "github-trending-weekly",
+        "github-trending-python"
+      ],
+      "definition": "GitHub Trending 日榜与周榜上正在起飞的开源仓库：单日、单周 star 增长最快的项目，全语言与 Python 分开看。"
+    },
+    {
       "slug": "agent",
       "name": "Agent 智能体",
       "group": "field",

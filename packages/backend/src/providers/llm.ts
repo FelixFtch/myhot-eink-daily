@@ -128,15 +128,13 @@ function requestFor<S extends z.ZodType>(opts: ChatJsonOptions<S>, spec: ModelSp
   return { request, temperature, maxTokens, userText };
 }
 
-/** A call without a backup waits this long for its answer. */
-const TIMEOUT_MS = 120_000;
+/** A call without a backup waits this long for its answer (configurable for local GPU queues). */
+const TIMEOUT_MS = Math.max(30_000, Number(process.env.LLM_TIMEOUT_MS ?? 600_000) || 600_000);
 /**
- * A call with an evaluated backup gives up sooner: the backup takes over at once, and the primary's
- * receipt stays unknown (it may be billed as well). On the steps that have a backup, 6 of about 14,000
- * answers took longer than this (99.9% came within it, the slowest in 77 s), while in an outage every
- * call held its work for the full wait before failing.
+ * A call with an evaluated backup gives up sooner unless overridden by LLM_FAILOVER_TIMEOUT_MS
+ * (on a shared local GPU, set higher so transient queue waits do not prematurely fail).
  */
-const FAILOVER_TIMEOUT_MS = 30_000;
+const FAILOVER_TIMEOUT_MS = Math.max(15_000, Number(process.env.LLM_FAILOVER_TIMEOUT_MS ?? TIMEOUT_MS) || TIMEOUT_MS);
 
 /**
  * With a backup (fallbackModel: editorial/models.ts picks one at another provider), a primary whose

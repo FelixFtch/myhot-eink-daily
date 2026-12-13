@@ -43,6 +43,16 @@ export const PRESETS: Record<string, ModelPreset> = {
     service: "dashscope", model: "qwen3-vl-flash", baseUrlEnv: "DASHSCOPE_BASE_URL", apiKeyEnv: "DASHSCOPE_API_KEY",
     extra: { enable_thinking: false }, jsonMode: false, vision: true,
   },
+  // 满档 GLM：给翻译这类要质量的步骤用，high effort 换更好的行文。
+  "glm-5.3": {
+    service: "zhipu", model: "glm-5.3", baseUrlEnv: "ZHIPU_BASE_URL", apiKeyEnv: "ZHIPU_API_KEY",
+    extra: { thinking: { type: "enabled" }, reasoning_effort: "high" }, jsonMode: true, vision: true,
+  },
+  // 满档千问：翻译等要质量的步骤（qwen3.8 无此模型名，max 即旗舰）。
+  "qwen3.8-max": {
+    service: "dashscope", model: "qwen3.8-max", baseUrlEnv: "DASHSCOPE_BASE_URL", apiKeyEnv: "DASHSCOPE_API_KEY",
+    extra: { enable_thinking: false }, jsonMode: true,
+  },
 };
 
 /**

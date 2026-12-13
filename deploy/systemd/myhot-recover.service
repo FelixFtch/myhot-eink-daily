@@ -1,0 +1,10 @@
+[Unit]
+Description=Local GPU Availability Probe and Failed Article Requeue
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/myhot-eink-daily
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env bash %h/myhot-eink-daily/recover-local.sh

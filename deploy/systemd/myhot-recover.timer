@@ -1,0 +1,9 @@
+[Unit]
+Description=Check local GPU availability and requeue backlog every 30 minutes
+
+[Timer]
+OnCalendar=*:5/30
+Persistent=true
+
+[Install]
+WantedBy=timers.target

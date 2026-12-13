@@ -1,0 +1,10 @@
+# 墨水屏 800×480 1-bit PNG 面板静态服务（由 docker-compose.override.yml 的 panels 容器加载）。
+# 关键设计：无扩展名路径（/proj-1..5、/p1..4）内部重写到同名 .png —— 许多 CDN 对 .png 等静态后缀会强制长时边缘缓存，
+# 使用无后缀路径可保持动态回源，确保墨水屏终端每次定时唤醒都能拉到最新一版日报图。
+:80 {
+	root * /srv
+	header Cache-Control "public, max-age=120"
+	@panel path /proj-1 /proj-2 /proj-3 /proj-4 /proj-5 /p1 /p2 /p3 /p4
+	rewrite @panel "{path}.png"
+	file_server
+}

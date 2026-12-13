@@ -1,12 +1,19 @@
-AIHOT
-Copyright (c) 2026 数字生命卡兹克. The code is licensed under the MIT License (LICENSE).
+Upstream Engine: AIHOT (https://github.com/KKKKhazix/AIHOT)
+Copyright (c) 2026 数字生命卡兹克. The upstream engine code is licensed under the MIT License (LICENSE).
 
+Derivative Additions (Local GPU Workflow, GitHub Trending Zone & 1-Bit E-Ink Panel Renderer):
+Copyright (c) 2026 MyHOT E-Ink Daily Contributors. Licensed under the MIT License (LICENSE).
+
+Brand Notice (from Upstream):
 The name "AIHOT" and the AIHOT logo are not licensed under the MIT License. Please use your own name
-and logo for your site.
+and logo for your site (this repository uses the neutral template name "MyHOT" / "MyHOT DAILY").
 
-This repository also contains third-party material under its own terms:
+This repository also contains third-party fonts under their own open licenses:
 
-- assets/og-fonts/: Noto Sans SC, SIL Open Font License 1.1 (assets/og-fonts/LICENSE).
+- assets/og-fonts/: Noto Sans SC (400, 700), SIL Open Font License 1.1 (assets/og-fonts/LICENSE).
+- assets/fonts/DMSerifDisplay-Regular.ttf: DM Serif Display, SIL Open Font License 1.1.
+- assets/fonts/SpaceMono-Bold.ttf: Space Mono, SIL Open Font License 1.1.
+- assets/fonts/NotoSerifSC-700.ttf: Noto Serif SC, SIL Open Font License 1.1.
 
 The demo sources in industry/sources.json are public feeds of their publishers. Their content belongs
 to them; by default the site shows only a summary and a link to the original.
